@@ -1,0 +1,468 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Repositorio Informática Mompox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F5; --surface:#FFFFFF; --surface-2:#EAF0F0; --ink:#14232B; --muted:#52666E; --line:#D0DCDE;
+  --brand:#0F5C63; --brand-ink:#FFFFFF; --brand-soft:#DCEEEF;
+  --gold:#8A5A00; --gold-soft:#F8EBCB;
+  --ok:#1B6B3F; --ok-soft:#DDF1E5; --warn:#8A5200; --warn-soft:#FBEBCF; --bad:#A8322A; --bad-soft:#F8DEDA;
+  --shadow:0 1px 2px rgba(20,35,43,.08),0 6px 18px rgba(20,35,43,.07);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D191E; --surface:#14262D; --surface-2:#1B3039; --ink:#E5EEF0; --muted:#9AB0B6; --line:#294550;
+    --brand:#62C2C9; --brand-ink:#08242A; --brand-soft:#173A41;
+    --gold:#EDB94E; --gold-soft:#3A2E12;
+    --ok:#6CD39A; --ok-soft:#14372A; --warn:#F0B35A; --warn-soft:#3B2B10; --bad:#F29A91; --bad-soft:#40201D;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D191E; --surface:#14262D; --surface-2:#1B3039; --ink:#E5EEF0; --muted:#9AB0B6; --line:#294550;
+  --brand:#62C2C9; --brand-ink:#08242A; --brand-soft:#173A41;
+  --gold:#EDB94E; --gold-soft:#3A2E12;
+  --ok:#6CD39A; --ok-soft:#14372A; --warn:#F0B35A; --warn-soft:#3B2B10; --bad:#F29A91; --bad-soft:#40201D;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding-inline:16px}
+.wrap{max-width:1080px;margin-inline:auto;padding-block:20px 48px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:1.5rem}
+h3{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.muted{color:var(--muted)}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.brand h1{font-size:clamp(1.5rem,4vw,2.1rem)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.proto{display:flex;gap:8px;align-items:center;font-size:.8rem;background:var(--gold-soft);color:var(--gold);padding:6px 10px;border-radius:6px;font-weight:600}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin-block:16px 8px}
+.roles button{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:500}
+.roles button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.who{font-size:.85rem;color:var(--muted);margin:0 0 20px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel.lift{box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=search],select,textarea,input[type=file]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);}
+textarea{min-height:84px;resize:vertical}
+.field{flex:1 1 220px;min-width:0}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);padding:9px 16px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.bad{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+
+/* filter chips */
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);padding:8px 10px;border-radius:6px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);font-weight:600}
+.chip span:last-child{font-family:var(--f-mono);color:var(--muted)}
+
+/* results */
+.search{position:relative}
+.search input{padding:13px 14px;font-size:1.05rem;border-width:2px;border-color:var(--ink);border-radius:8px}
+.resultsbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-block:14px 8px;font-size:.9rem}
+.resultsbar select{width:auto}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.ico{width:44px;height:52px;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:end center;font-family:var(--f-mono);font-size:.62rem;font-weight:500;padding-bottom:4px;background:var(--surface-2);position:relative}
+.ico::before{content:"";position:absolute;top:-1.5px;right:-1.5px;width:12px;height:12px;background:var(--bg);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.res h3 button{all:unset;cursor:pointer;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.res h3 button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--muted);margin-top:4px}
+.res p{margin:4px 0 0;font-size:.92rem}
+.side{text-align:right;font-size:.82rem;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.res{grid-template-columns:auto 1fr}.side{grid-column:2;text-align:left}}
+.stars{color:var(--gold);letter-spacing:1px}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px}
+.pill.Publicado{background:var(--ok-soft);color:var(--ok)}
+.pill.EnRevision{background:var(--warn-soft);color:var(--warn)}
+.pill.Aprobado{background:var(--brand-soft);color:var(--brand)}
+.pill.Devuelto{background:var(--bad-soft);color:var(--bad)}
+.pill.Borrador{background:var(--surface-2);color:var(--muted)}
+.empty{padding:32px 8px;text-align:center;color:var(--muted)}
+
+/* dialog */
+dialog{border:1px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,20,25,.55)}
+.dlg-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.dlg-b{padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px}
+dl.dc{display:grid;grid-template-columns:150px 1fr;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.88rem}
+dl.dc dt,dl.dc dd{margin:0;padding:7px 10px;border-top:1px solid var(--line)}
+dl.dc dt:first-of-type,dl.dc dd:first-of-type{border-top:0}
+dl.dc dt{background:var(--surface-2);font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+@media (max-width:520px){dl.dc{grid-template-columns:1fr}dl.dc dt{border-top:1px solid var(--line)}}
+.starpick{display:flex;gap:2px}
+.starpick button{border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--line);padding:0 2px;line-height:1}
+.starpick button.on{color:var(--gold)}
+.cmt{border-left:3px solid var(--line);padding:2px 0 2px 10px;font-size:.9rem}
+
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.c,th.c{text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.tile b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1}
+.tile span{font-size:.82rem;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 44px;gap:10px;align-items:center;font-size:.85rem}
+.bar i{display:block;height:14px;background:var(--brand);border-radius:2px;min-width:2px}
+.bar em{font-style:normal;font-family:var(--f-mono);text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:1fr 1fr 40px}}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;margin-block:4px}
+.check input{margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.flow .arrow{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9rem;max-width:calc(100vw - 32px);z-index:10;box-shadow:var(--shadow)}
+.toast[hidden]{display:none}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.chip,.btn,.roles button{transition:background .15s,border-color .15s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Repositorio de Informática I</h1>
+      <p>Centro Tutorial Mompox · Universidad de Cartagena · Administración de Servicios de Salud</p>
+    </div>
+    <div class="proto" role="note">Prototipo básico con datos de ejemplo</div>
+  </header>
+
+  <div class="roles" role="tablist" aria-label="Ver el repositorio como" id="roles"></div>
+  <p class="who" id="who"></p>
+
+  <main id="view"></main>
+
+  <footer>
+    Prototipo de la Actividad 2, RED_101 · Maestría en Recursos Digitales Aplicados a la Educación · Grupo Nodo Digital (Gándara Arévalo y Ocampo Ramírez, 2026).
+    Los recursos, usuarios y calificaciones son ejemplos; ningún archivo se sube ni se descarga de verdad.
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+"use strict";
+
+var UNIDADES = {
+  "1":"Unidad 1 · Fundamentos e información en salud",
+  "2":"Unidad 2 · Procesador de texto",
+  "3":"Unidad 3 · Hoja de cálculo y bases de datos",
+  "4":"Unidad 4 · Presentaciones y socialización",
+  "T":"Transversal · Google Drive y trabajo colaborativo"
+};
+var TIPOS = ["Guía de clase","Presentación","Video","Taller práctico","Lectura","Autoevaluación","Plantilla"];
+var FORMATOS = ["PDF","PPTX","DOCX","XLSX","MP4","Enlace"];
+var LICENCIAS = ["CC BY-NC-SA 4.0","CC BY 4.0","Uso interno de la asignatura"];
+var CRITERIOS = [
+  "Se relaciona con un tema del Proyecto Docente de Informática I",
+  "El contenido es correcto y está bien redactado",
+  "Es claro para estudiantes de primer semestre (nivel básico)",
+  "Respeta derechos de autor y tiene licencia indicada",
+  "Los metadatos están completos y bien escritos"
+];
+var ROLES = {
+  estudiante:{name:"Estudiante", who:"Estás viendo el repositorio como estudiante de primer semestre (usuario de ejemplo)."},
+  docente:{name:"Docente", who:"Estás viendo el repositorio como el docente de Informática I (usuario de ejemplo)."},
+  evaluador:{name:"Evaluador", who:"Estás viendo el repositorio como evaluador de calidad de los recursos (usuario de ejemplo)."},
+  admin:{name:"Administrador", who:"Estás viendo el repositorio como administrador del Centro Tutorial (usuario de ejemplo)."}
+};
+var ESTADOS = ["Borrador","En revisión","Aprobado","Publicado","Devuelto"];
+var ESTADO_CLS = {"Borrador":"Borrador","En revisión":"EnRevision","Aprobado":"Aprobado","Publicado":"Publicado","Devuelto":"Devuelto"};
+
+var nextId = 100;
+function R(o){ o.id = o.id || ++nextId; o.ratings = o.ratings || []; o.comments = o.comments || []; o.descargas = o.descargas || 0; return o; }
+
+var data = [
+  R({id:1,titulo:"Guía de clase: partes del computador y sistemas de información",desc:"Recorrido por hardware, software y cómo se usa un sistema de información en una IPS. Incluye preguntas de repaso.",unidad:"1",tipo:"Guía de clase",formato:"PDF",tam:"1,2 MB",kw:["hardware","software","sistemas de información","IPS"],fecha:"2026-09-14",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:38,ratings:[5,4,5,5,4],comments:["Muy clara, me sirvió para repasar."]}),
+  R({id:2,titulo:"Presentación: ¿qué es un dato y qué es información?",desc:"Diapositivas de la primera tutoría con ejemplos de historia clínica y registros de una EPS.",unidad:"1",tipo:"Presentación",formato:"PPTX",tam:"3,4 MB",kw:["dato","información","historia clínica"],fecha:"2026-09-14",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:41,ratings:[4,5,4]}),
+  R({id:3,titulo:"Taller práctico: carta a una IPS con formato en Word",desc:"Paso a paso para dar formato a una carta: márgenes, fuente, interlineado, numeración de páginas y encabezado.",unidad:"2",tipo:"Taller práctico",formato:"DOCX",tam:"640 KB",kw:["Word","formato","interlineado","carta"],fecha:"2026-09-21",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:52,ratings:[5,5,4,5,5,4],comments:["Ahora sí me quedó el interlineado como pide el TCC."]}),
+  R({id:4,titulo:"Plantilla: documento del TCC con portada y tabla de contenido",desc:"Archivo base con los estilos listos (Times New Roman 12, interlineado 1,5) para empezar el trabajo escrito.",unidad:"2",tipo:"Plantilla",formato:"DOCX",tam:"180 KB",kw:["TCC","plantilla","estilos","tabla de contenido"],fecha:"2026-09-22",licencia:"Uso interno de la asignatura",estado:"Publicado",descargas:60,ratings:[5,5,5,4]}),
+  R({id:5,titulo:"Video: tabla de contenido automática en 5 minutos",desc:"Video corto que muestra cómo aplicar estilos de título y generar la tabla de contenido sin escribirla a mano.",unidad:"2",tipo:"Video",formato:"MP4",tam:"48 MB",kw:["Word","estilos","tabla de contenido","video"],fecha:"2026-09-28",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:27,ratings:[4,4,5]}),
+  R({id:6,titulo:"Taller práctico: registro de pacientes en Excel (datos ficticios)",desc:"Ejercicio con 40 registros inventados. Se practican filas, columnas, formato de celdas y fórmulas básicas de suma y promedio.",unidad:"3",tipo:"Taller práctico",formato:"XLSX",tam:"96 KB",kw:["Excel","fórmulas","suma","promedio","pacientes"],fecha:"2026-10-02",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:33,ratings:[5,4,4,5]}),
+  R({id:7,titulo:"Autoevaluación: funciones de Excel (CONTAR.SI, SUMA, PROMEDIO)",desc:"Diez preguntas de repaso sin nota, para que cada estudiante revise por su cuenta qué tanto entendió.",unidad:"3",tipo:"Autoevaluación",formato:"Enlace",tam:"En línea",kw:["Excel","CONTAR.SI","repaso"],fecha:"2026-10-03",licencia:"Uso interno de la asignatura",estado:"Publicado",descargas:19,ratings:[4,5]}),
+  R({id:8,titulo:"Lectura de apoyo: introducción a las bases de datos",desc:"Resumen de una página con los conceptos de tabla, campo y registro, con un ejemplo de una IPS.",unidad:"3",tipo:"Lectura",formato:"PDF",tam:"420 KB",kw:["bases de datos","tabla","campo","registro"],fecha:"2026-10-04",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:14,ratings:[4,4,3]}),
+  R({id:9,titulo:"Guía de clase: trabajar en equipo con Google Drive",desc:"Cómo crear carpetas, compartir con permisos de lector o editor y trabajar un documento entre varios con la cuenta institucional.",unidad:"T",tipo:"Guía de clase",formato:"PDF",tam:"1,8 MB",kw:["Google Drive","compartir","permisos","trabajo colaborativo"],fecha:"2026-09-18",licencia:"CC BY-NC-SA 4.0",estado:"Publicado",descargas:45,ratings:[5,5,4,4,5]}),
+  R({id:10,titulo:"Presentación: cómo armar una buena exposición",desc:"Pautas para diapositivas claras: poca letra, buenas imágenes y un orden fácil de seguir.",unidad:"4",tipo:"Presentación",formato:"PPTX",tam:"5,1 MB",kw:["PowerPoint","exposición","diseño de diapositivas"],fecha:"2026-10-05",licencia:"CC BY-NC-SA 4.0",estado:"En revisión"}),
+  R({id:11,titulo:"Taller práctico: base de datos de citas médicas en Access (solo consulta)",desc:"Archivo con una base ya construida para practicar abrir tablas y hacer consultas sencillas.",unidad:"3",tipo:"Taller práctico",formato:"PDF",tam:"870 KB",kw:["Access","consultas","base de datos"],fecha:"2026-10-05",licencia:"CC BY-NC-SA 4.0",estado:"En revisión"}),
+  R({id:12,titulo:"Video: tabla dinámica de un nivel en Excel",desc:"Demostración corta para resumir una lista de registros con una tabla dinámica.",unidad:"3",tipo:"Video",formato:"MP4",tam:"52 MB",kw:["Excel","tabla dinámica","resumen"],fecha:"2026-10-06",licencia:"CC BY-NC-SA 4.0",estado:"Aprobado",nota:"Aprobado. Contenido claro y bien explicado."}),
+  R({id:13,titulo:"Lectura de apoyo: seguridad digital en el celular y el computador",desc:"Consejos básicos de contraseñas, correo y archivos compartidos.",unidad:"1",tipo:"Lectura",formato:"PDF",tam:"300 KB",kw:["seguridad digital","contraseñas"],fecha:"2026-10-06",licencia:"CC BY-NC-SA 4.0",estado:"Devuelto",nota:"Falta indicar la fuente de los consejos y completar las palabras clave. Corrige y vuelve a enviar."})
+];
+
+var S = {role:"estudiante", q:"", unidad:"", tipo:"", formato:"", orden:"rel", docente:{}, rate:{}, toast:null};
+var $ = function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
+function avg(r){return r.ratings.length? r.ratings.reduce(function(a,b){return a+b;},0)/r.ratings.length : 0;}
+function stars(n){var f=Math.round(n),s="";for(var i=1;i<=5;i++)s+= i<=f?"★":"☆";return s;}
+function fmtDate(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function byId(id){for(var i=0;i<data.length;i++)if(data[i].id===id)return data[i];}
+function pill(e){return '<span class="pill '+ESTADO_CLS[e]+'">'+esc(e)+'</span>';}
+function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(S.toast);S.toast=setTimeout(function(){t.hidden=true;},3800);}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+/* ---------- roles ---------- */
+function renderRoles(){
+  var h="";
+  Object.keys(ROLES).forEach(function(k){
+    h+='<button role="tab" id="tab-'+k+'" aria-selected="'+(S.role===k)+'" data-role="'+k+'">'+ROLES[k].name+'</button>';
+  });
+  $("roles").innerHTML=h;
+  $("who").textContent=ROLES[S.role].who;
+}
+
+/* ---------- estudiante ---------- */
+function filtered(){
+  var toks=norm(S.q).split(/\s+/).filter(Boolean);
+  var list=data.filter(function(r){
+    if(r.estado!=="Publicado")return false;
+    if(S.unidad&&r.unidad!==S.unidad)return false;
+    if(S.tipo&&r.tipo!==S.tipo)return false;
+    if(S.formato&&r.formato!==S.formato)return false;
+    if(!toks.length)return true;
+    var hay=norm([r.titulo,r.desc,r.tipo,r.formato,r.kw.join(" ")].join(" "));
+    return toks.every(function(t){return hay.indexOf(t)>-1;});
+  });
+  if(S.orden==="rec")list.sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
+  else if(S.orden==="val")list.sort(function(a,b){return avg(b)-avg(a);});
+  else if(S.orden==="desc")list.sort(function(a,b){return b.descargas-a.descargas;});
+  return list;
+}
+function countBy(key,val){return data.filter(function(r){
+  if(r.estado!=="Publicado")return false;
+  if(S.tipo&&key!=="tipo"&&r.tipo!==S.tipo)return false;
+  return r[key]===val;}).length;}
+
+function viewEstudiante(){
+  var chips='<button class="chip" data-unidad="" aria-pressed="'+(S.unidad==="")+'"><span>Todas las unidades</span><span>'+data.filter(function(r){return r.estado==="Publicado";}).length+'</span></button>';
+  Object.keys(UNIDADES).forEach(function(u){
+    chips+='<button class="chip" data-unidad="'+u+'" aria-pressed="'+(S.unidad===u)+'"><span>'+esc(UNIDADES[u])+'</span><span>'+data.filter(function(r){return r.estado==="Publicado"&&r.unidad===u;}).length+'</span></button>';
+  });
+  var tipos='<option value="">Todos los tipos</option>'+TIPOS.map(function(t){return '<option'+(S.tipo===t?' selected':'')+'>'+t+'</option>';}).join("");
+  var fmts='<option value="">Todos los formatos</option>'+FORMATOS.map(function(t){return '<option'+(S.formato===t?' selected':'')+'>'+t+'</option>';}).join("");
+  return '<div class="grid">'+
+    '<aside class="stack" aria-label="Filtros">'+
+      '<div class="panel"><label>Unidad</label><div class="chips">'+chips+'</div></div>'+
+      '<div class="panel stack"><div><label for="f-tipo">Tipo de recurso</label><select id="f-tipo">'+tipos+'</select></div>'+
+      '<div><label for="f-fmt">Formato</label><select id="f-fmt">'+fmts+'</select></div>'+
+      '<button class="btn ghost sm" id="clear">Quitar filtros</button></div>'+
+    '</aside>'+
+    '<section aria-label="Resultados">'+
+      '<div class="search"><label for="q" class="muted" style="text-transform:none;letter-spacing:0;font-size:.9rem">Busca por tema, palabra clave o tipo de recurso</label>'+
+      '<input type="search" id="q" value="'+esc(S.q)+'" placeholder="Ejemplo: tabla de contenido, Excel, Drive…" autocomplete="off"></div>'+
+      '<div id="results"></div>'+
+    '</section></div>';
+}
+function renderResults(){
+  var list=filtered();
+  var h='<div class="resultsbar"><span><b>'+list.length+'</b> recurso'+(list.length===1?'':'s')+' encontrado'+(list.length===1?'':'s')+'</span>'+
+    '<span><label for="ord" style="display:inline;margin-right:6px">Ordenar</label><select id="ord">'+
+    [["rel","Relevancia"],["rec","Más recientes"],["val","Mejor valorados"],["desc","Más descargados"]].map(function(o){return '<option value="'+o[0]+'"'+(S.orden===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+
+    '</select></span></div><div class="panel lift" style="padding-block:4px">';
+  if(!list.length) h+='<div class="empty">No encontramos recursos con esa búsqueda. Prueba con otra palabra o quita algún filtro.</div>';
+  list.forEach(function(r){
+    h+='<article class="res"><div class="ico" aria-hidden="true">'+esc(r.formato)+'</div>'+
+      '<div><h3><button data-open="'+r.id+'">'+esc(r.titulo)+'</button></h3>'+
+      '<div class="meta"><span>'+esc(UNIDADES[r.unidad])+'</span><span>'+esc(r.tipo)+'</span><span>'+esc(r.tam)+'</span><span>'+fmtDate(r.fecha)+'</span></div>'+
+      '<p>'+esc(r.desc)+'</p></div>'+
+      '<div class="side"><div class="stars" aria-label="Valoración '+avg(r).toFixed(1)+' de 5">'+stars(avg(r))+'</div>'+(r.ratings.length?avg(r).toFixed(1)+' ('+r.ratings.length+')':'Sin votos')+'<br>'+r.descargas+' descargas</div></article>';
+  });
+  h+='</div>';
+  $("results").innerHTML=h;
+}
+
+function openDetail(id){
+  var r=byId(id); if(!r)return;
+  var dc=[
+    ["dc:title",r.titulo],["dc:creator","Docente de Informática I, Centro Tutorial Mompox"],
+    ["dc:subject",r.kw.join(", ")],["dc:description",r.desc],
+    ["dc:publisher","Universidad de Cartagena · Centro Tutorial Mompox"],["dc:date",fmtDate(r.fecha)],
+    ["dc:type",r.tipo],["dc:format",r.formato+" · "+r.tam],["dc:identifier","INF1-"+String(r.id).padStart(4,"0")],
+    ["dc:language","es (español)"],["dc:relation",UNIDADES[r.unidad]],["dc:rights",r.licencia],
+    ["Nivel educativo","Básico · Educación superior, primer semestre"],["Programa","Administración de Servicios de Salud"]
+  ];
+  var dl=dc.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>';}).join("");
+  var cur=S.rate[id]||0;
+  var sp=[1,2,3,4,5].map(function(n){return '<button data-star="'+n+'" class="'+(n<=cur?'on':'')+'" aria-label="'+n+' de 5">★</button>';}).join("");
+  var cm=r.comments.map(function(c){return '<div class="cmt">'+esc(c)+'</div>';}).join("")||'<p class="muted" style="margin:0">Aún no hay comentarios.</p>';
+  var d=$("dlg");
+  d.innerHTML='<div class="dlg-h"><div><h2 id="dlg-title">'+esc(r.titulo)+'</h2><div class="meta" style="margin-top:6px">'+pill(r.estado)+'<span>'+esc(UNIDADES[r.unidad])+'</span></div></div><button class="btn ghost sm" data-close="1">Cerrar</button></div>'+
+    '<div class="dlg-b"><p style="margin:0">'+esc(r.desc)+'</p>'+
+    '<div class="row"><button class="btn" data-down="'+id+'">Descargar '+esc(r.formato==="Enlace"?"(abrir enlace)":r.formato)+'</button><span class="muted" style="align-self:center;font-size:.85rem">'+r.descargas+' descargas · '+(r.ratings.length?avg(r).toFixed(1)+' de 5':'sin votos')+'</span></div>'+
+    '<div><h3 style="margin-bottom:8px">Ficha de metadatos <span class="muted" style="font-size:.8rem;font-weight:400">(Dublin Core + datos del programa)</span></h3><dl class="dc">'+dl+'</dl></div>'+
+    '<div><h3 style="margin-bottom:6px">Califica este recurso</h3><div class="starpick" role="group" aria-label="Calificación">'+sp+'</div>'+
+    '<label for="cm-txt" style="margin-top:8px">Comentario (opcional)</label><textarea id="cm-txt" placeholder="¿Te sirvió? ¿Qué mejorarías?"></textarea>'+
+    '<button class="btn sm" data-sendrate="'+id+'" style="margin-top:8px">Enviar calificación</button></div>'+
+    '<div><h3 style="margin-bottom:6px">Comentarios</h3>'+cm+'</div></div>';
+  if(!d.open){ if(d.showModal)d.showModal(); else d.setAttribute("open",""); }
+}
+
+/* ---------- docente ---------- */
+function viewDocente(){
+  var f=S.docente;
+  var opt=function(arr,sel,ph){return '<option value="">'+ph+'</option>'+arr.map(function(t){return '<option'+(sel===t?' selected':'')+'>'+t+'</option>';}).join("");};
+  var uopt='<option value="">Elige la unidad</option>'+Object.keys(UNIDADES).map(function(u){return '<option value="'+u+'"'+(f.unidad===u?' selected':'')+'>'+esc(UNIDADES[u])+'</option>';}).join("");
+  var mine=data.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha)||b.id-a.id;});
+  var rows=mine.map(function(r){
+    var acc="";
+    if(r.estado==="Borrador"||r.estado==="Devuelto") acc='<button class="btn sm" data-send="'+r.id+'">Enviar a revisión</button>';
+    return '<tr><td><b>'+esc(r.titulo)+'</b><div class="muted" style="font-size:.8rem">'+esc(r.tipo)+' · '+esc(r.formato)+' · '+esc(UNIDADES[r.unidad].split(" · ")[0])+'</div>'+
+      (r.estado==="Devuelto"&&r.nota?'<div style="font-size:.85rem;color:var(--bad);margin-top:4px">Nota del evaluador: '+esc(r.nota)+'</div>':'')+'</td><td>'+pill(r.estado)+'</td><td class="c">'+r.descargas+'</td><td>'+acc+'</td></tr>';
+  }).join("");
+  return '<div class="stack">'+
+    '<div class="panel lift"><h2 style="margin-bottom:4px">Subir un recurso nuevo</h2>'+
+    '<p class="muted" style="margin:0 0 14px;font-size:.92rem">Llena la ficha y envíala a revisión. El recurso no se ve para los estudiantes hasta que lo apruebe un evaluador y lo publique el administrador.</p>'+
+    '<form id="up" class="stack" novalidate>'+
+      '<div class="row"><div class="field" style="flex-basis:100%"><label for="u-titulo">Título *</label><input type="text" id="u-titulo" value="'+esc(f.titulo||"")+'" placeholder="Ejemplo: Taller práctico: formato de tablas en Word"></div></div>'+
+      '<div class="row"><div class="field" style="flex-basis:100%"><label for="u-desc">Descripción *</label><textarea id="u-desc" placeholder="¿Qué trae el recurso y para qué sirve?">'+esc(f.desc||"")+'</textarea></div></div>'+
+      '<div class="row"><div class="field"><label for="u-unidad">Unidad *</label><select id="u-unidad">'+uopt+'</select></div>'+
+      '<div class="field"><label for="u-tipo">Tipo de recurso *</label><select id="u-tipo">'+opt(TIPOS,f.tipo,"Elige el tipo")+'</select></div>'+
+      '<div class="field"><label for="u-fmt">Formato *</label><select id="u-fmt">'+opt(FORMATOS,f.formato,"Elige el formato")+'</select></div></div>'+
+      '<div class="row"><div class="field"><label for="u-kw">Palabras clave * <span style="text-transform:none;letter-spacing:0">(separadas por coma)</span></label><input type="text" id="u-kw" value="'+esc(f.kw||"")+'" placeholder="Word, formato, carta"></div>'+
+      '<div class="field"><label for="u-lic">Licencia *</label><select id="u-lic">'+opt(LICENCIAS,f.licencia||LICENCIAS[0],"Elige la licencia")+'</select></div></div>'+
+      '<div class="row"><div class="field"><label for="u-file">Archivo <span style="text-transform:none;letter-spacing:0">(en el prototipo no se sube)</span></label><input type="file" id="u-file"></div></div>'+
+      '<div class="row" id="u-err" role="alert" style="color:var(--bad);font-size:.9rem"></div>'+
+      '<div class="row"><button type="button" class="btn" data-submit="rev">Enviar a revisión</button><button type="button" class="btn ghost" data-submit="bor">Guardar borrador</button></div>'+
+    '</form></div>'+
+    '<div class="panel"><h2 style="margin-bottom:10px">Mis recursos</h2><div class="tw"><table><thead><tr><th>Recurso</th><th>Estado</th><th class="c">Descargas</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+  '</div>';
+}
+function readForm(){
+  var v=function(id){return $(id).value.trim();};
+  var file=$("u-file").files&&$("u-file").files[0];
+  return {titulo:v("u-titulo"),desc:v("u-desc"),unidad:v("u-unidad"),tipo:v("u-tipo"),formato:v("u-fmt"),kw:v("u-kw"),licencia:v("u-lic"),file:file};
+}
+function submitForm(mode){
+  var f=readForm(); S.docente={titulo:f.titulo,desc:f.desc,unidad:f.unidad,tipo:f.tipo,formato:f.formato,kw:f.kw,licencia:f.licencia};
+  var miss=[];
+  if(!f.titulo)miss.push("el título"); if(!f.desc)miss.push("la descripción"); if(!f.unidad)miss.push("la unidad");
+  if(!f.tipo)miss.push("el tipo"); if(!f.formato)miss.push("el formato"); if(!f.kw)miss.push("las palabras clave"); if(!f.licencia)miss.push("la licencia");
+  if(miss.length&&mode==="rev"){ $("u-err").textContent="Falta completar: "+miss.join(", ")+"."; return; }
+  if(!f.titulo){ $("u-err").textContent="Escribe al menos el título para guardar el borrador."; return; }
+  var tam = f.file ? (f.file.size>1048576?(f.file.size/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(f.file.size/1024))+" KB") : "—";
+  data.push(R({titulo:f.titulo,desc:f.desc||"(sin descripción)",unidad:f.unidad||"1",tipo:f.tipo||TIPOS[0],formato:f.formato||FORMATOS[0],tam:tam,
+    kw:f.kw?f.kw.split(",").map(function(x){return x.trim();}).filter(Boolean):[],fecha:today(),licencia:f.licencia||LICENCIAS[0],
+    estado:mode==="rev"?"En revisión":"Borrador"}));
+  S.docente={};
+  toast(mode==="rev"?"Recurso enviado a revisión. Ahora lo verá el evaluador.":"Borrador guardado.");
+  render();
+}
+
+/* ---------- evaluador ---------- */
+function viewEvaluador(){
+  var cola=data.filter(function(r){return r.estado==="En revisión";});
+  var h='<div class="stack"><div class="panel"><h2 style="margin-bottom:6px">Recursos por revisar</h2>'+
+    '<div class="flow muted"><span>Docente sube</span><span class="arrow">→</span><b style="color:var(--ink)">Evaluador revisa</b><span class="arrow">→</span><span>Administrador publica</span><span class="arrow">→</span><span>Estudiantes lo usan</span></div></div>';
+  if(!cola.length) h+='<div class="panel empty">No hay recursos esperando revisión. Cuando el docente envíe uno, aparece aquí.</div>';
+  cola.forEach(function(r){
+    var chk=CRITERIOS.map(function(c,i){return '<label class="check" style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);font-size:.9rem"><input type="checkbox" data-crit="'+r.id+'" id="c-'+r.id+'-'+i+'"> <span>'+esc(c)+'</span></label>';}).join("");
+    h+='<div class="panel lift"><div class="row" style="justify-content:space-between"><div><h3>'+esc(r.titulo)+'</h3><div class="meta"><span>'+esc(UNIDADES[r.unidad])+'</span><span>'+esc(r.tipo)+'</span><span>'+esc(r.formato)+' · '+esc(r.tam)+'</span><span>Enviado el '+fmtDate(r.fecha)+'</span></div></div>'+pill(r.estado)+'</div>'+
+      '<p style="margin:8px 0">'+esc(r.desc)+'</p><div class="meta" style="margin-bottom:10px"><span>Palabras clave: '+esc(r.kw.join(", ")||"—")+'</span><span>Licencia: '+esc(r.licencia)+'</span></div>'+
+      '<div style="border-top:1px solid var(--line);padding-top:8px"><b style="font-size:.9rem">Lista de revisión</b>'+chk+'</div>'+
+      '<label for="n-'+r.id+'" style="margin-top:8px">Comentario para el docente</label><textarea id="n-'+r.id+'" placeholder="Obligatorio si lo devuelves"></textarea>'+
+      '<div class="row" style="margin-top:10px"><button class="btn" data-approve="'+r.id+'" id="ap-'+r.id+'" disabled>Aprobar</button><button class="btn bad" data-return="'+r.id+'">Devolver al docente</button></div></div>';
+  });
+  return h+'</div>';
+}
+
+/* ---------- admin ---------- */
+function viewAdmin(){
+  var cnt=function(e){return data.filter(function(r){return r.estado===e;}).length;};
+  var totalDesc=data.reduce(function(a,r){return a+r.descargas;},0);
+  var porPublicar=data.filter(function(r){return r.estado==="Aprobado";});
+  var maxD=1, per={};
+  Object.keys(UNIDADES).forEach(function(u){per[u]=data.filter(function(r){return r.unidad===u;}).reduce(function(a,r){return a+r.descargas;},0);maxD=Math.max(maxD,per[u]);});
+  var bars=Object.keys(UNIDADES).map(function(u){return '<div class="bar"><span>'+esc(UNIDADES[u])+'</span><i style="width:'+Math.round(per[u]/maxD*100)+'%"></i><em>'+per[u]+'</em></div>';}).join("");
+  var pend=porPublicar.length? porPublicar.map(function(r){return '<tr><td><b>'+esc(r.titulo)+'</b><div class="muted" style="font-size:.8rem">'+esc(r.nota||"")+'</div></td><td><button class="btn sm" data-publish="'+r.id+'">Publicar</button></td></tr>';}).join("") : '<tr><td colspan="2" class="muted">No hay recursos aprobados esperando publicación.</td></tr>';
+  var perms=[
+    ["Buscar y descargar","●","●","●","●"],["Calificar y comentar","●","","","●"],["Subir recursos","","●","","●"],
+    ["Editar sus recursos","","●","","●"],["Revisar y aprobar","","","●","●"],["Publicar / retirar","","","","●"],["Gestionar usuarios y vocabulario","","","","●"]
+  ].map(function(p){return '<tr><td>'+p[0]+'</td>'+p.slice(1).map(function(x){return '<td class="c">'+x+'</td>';}).join("")+'</tr>';}).join("");
+  var users=[["Estudiante (ejemplo)","Estudiante","@unicartagena.edu.co"],["Docente de Informática I","Docente","@unicartagena.edu.co"],["Evaluador de calidad","Evaluador","@unicartagena.edu.co"],["Administrador del Centro Tutorial","Administrador","@unicartagena.edu.co"]]
+    .map(function(u){return '<tr><td>'+u[0]+'</td><td>'+u[1]+'</td><td class="mono" style="font-size:.8rem">'+u[2]+'</td></tr>';}).join("");
+  return '<div class="stack">'+
+    '<div class="tiles"><div class="tile"><b>'+cnt("Publicado")+'</b><span>Publicados</span></div><div class="tile"><b>'+cnt("En revisión")+'</b><span>En revisión</span></div><div class="tile"><b>'+cnt("Aprobado")+'</b><span>Aprobados por publicar</span></div><div class="tile"><b>'+totalDesc+'</b><span>Descargas en total</span></div></div>'+
+    '<div class="panel lift"><h2 style="margin-bottom:8px">Por publicar</h2><div class="tw"><table><tbody>'+pend+'</tbody></table></div></div>'+
+    '<div class="panel"><h2 style="margin-bottom:10px">Descargas por unidad</h2><div class="bars">'+bars+'</div></div>'+
+    '<div class="panel"><h2 style="margin-bottom:10px">Qué puede hacer cada rol</h2><div class="tw"><table><thead><tr><th>Acción</th><th class="c">Estudiante</th><th class="c">Docente</th><th class="c">Evaluador</th><th class="c">Administrador</th></tr></thead><tbody>'+perms+'</tbody></table></div></div>'+
+    '<div class="panel"><h2 style="margin-bottom:10px">Usuarios de ejemplo</h2><div class="tw"><table><thead><tr><th>Usuario</th><th>Rol</th><th>Acceso</th></tr></thead><tbody>'+users+'</tbody></table></div>'+
+    '<h3 style="margin:16px 0 6px">Vocabulario controlado</h3><div class="meta"><span><b>Tipos:</b> '+TIPOS.join(", ")+'</span></div><div class="meta"><span><b>Formatos:</b> '+FORMATOS.join(", ")+'</span></div><div class="meta"><span><b>Licencias:</b> '+LICENCIAS.join(", ")+'</span></div></div>'+
+  '</div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderRoles();
+  var v=$("view");
+  var active=document.activeElement&&document.activeElement.id;
+  if(S.role==="estudiante"){v.innerHTML=viewEstudiante();renderResults();}
+  else if(S.role==="docente")v.innerHTML=viewDocente();
+  else if(S.role==="evaluador")v.innerHTML=viewEvaluador();
+  else v.innerHTML=viewAdmin();
+  v.setAttribute("role","tabpanel"); v.setAttribute("aria-labelledby","tab-"+S.role);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-role],[data-unidad],[data-open],[data-close],[data-down],[data-star],[data-sendrate],[data-submit],[data-send],[data-approve],[data-return],[data-publish],#clear");
+  if(!t)return;
+  var d=t.dataset;
+  if(d.role){S.role=d.role;render();return;}
+  if(t.id==="clear"){S.unidad="";S.tipo="";S.formato="";S.q="";render();return;}
+  if(d.unidad!==undefined&&t.classList.contains("chip")){S.unidad=d.unidad;render();return;}
+  if(d.open){openDetail(+d.open);return;}
+  if(d.close){$("dlg").close();return;}
+  if(d.down){var r=byId(+d.down);r.descargas++;toast("Descarga de ejemplo: "+r.titulo+" ("+r.formato+"). En el prototipo no se baja ningún archivo.");openDetail(r.id);renderResultsSafe();return;}
+  if(d.star){var id=+document.querySelector("[data-sendrate]").dataset.sendrate;S.rate[id]=+d.star;var cm=$("cm-txt").value;openDetail(id);$("cm-txt").value=cm;return;}
+  if(d.sendrate){var id2=+d.sendrate,n=S.rate[id2];if(!n){toast("Elige primero de 1 a 5 estrellas.");return;}
+    var rr=byId(id2);rr.ratings.push(n);var c=$("cm-txt").value.trim();if(c)rr.comments.push(c);S.rate[id2]=0;toast("Gracias, tu calificación quedó registrada.");openDetail(id2);renderResultsSafe();return;}
+  if(d.submit){submitForm(d.submit);return;}
+  if(d.send){var s=byId(+d.send);s.estado="En revisión";s.nota="";toast("Recurso enviado a revisión.");render();return;}
+  if(d.approve){var a=byId(+d.approve);a.estado="Aprobado";a.nota=($("n-"+a.id).value.trim())||"Aprobado por el evaluador.";toast("Recurso aprobado. Pasa al administrador para publicarlo.");render();return;}
+  if(d["return"]){var b=byId(+d["return"]);var note=$("n-"+b.id).value.trim();if(!note){toast("Escribe un comentario para decirle al docente qué corregir.");$("n-"+b.id).focus();return;}
+    b.estado="Devuelto";b.nota=note;toast("Recurso devuelto al docente con tu comentario.");render();return;}
+  if(d.publish){var p=byId(+d.publish);p.estado="Publicado";p.fecha=today();toast("Recurso publicado. Ya lo ven los estudiantes.");render();return;}
+});
+function renderResultsSafe(){ if(S.role==="estudiante"&&$("results"))renderResults(); }
+document.addEventListener("input",function(e){
+  if(e.target.id==="q"){S.q=e.target.value;renderResults();}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="f-tipo"){S.tipo=t.value;renderResults();}
+  else if(t.id==="f-fmt"){S.formato=t.value;renderResults();}
+  else if(t.id==="ord"){S.orden=t.value;renderResults();}
+  else if(t.dataset&&t.dataset.crit){
+    var id=t.dataset.crit,all=document.querySelectorAll('[data-crit="'+id+'"]'),ok=true;
+    all.forEach(function(c){if(!c.checked)ok=false;});
+    $("ap-"+id).disabled=!ok;
+  }
+});
+$("dlg").addEventListener("click",function(e){ if(e.target===this)this.close(); });
+
+render();
+})();
+</script>
+
+</body></html>
